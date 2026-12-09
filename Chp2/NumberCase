@@ -1,0 +1,32 @@
+// Aitor Suarez
+// Chapter 2
+// Homework 24
+
+class NumberCase {
+    int value; // current test number
+}
+
+public class Divisors {
+
+    public static String getDivisors(int number) {
+        String result = number + " has divisors"; // Start w target number
+
+        for (int i = 1; i <= number / 2; i++) { // Check possible proper divisors up to half the number
+            if (number % i == 0) { // Test if i divides evenly 
+                result += " " + i; // Append valid divisor to result
+            }
+        }
+
+        return result; // Return the formatted divisors string
+    }
+
+    public static void main(String args[]) {
+        NumberCase current = new NumberCase(); 
+        int[] inputs = {10, 45, 14, 1024, 1245, 33, 65535}; 
+
+        for (int num : inputs) {
+            current.value = num;
+            System.out.println(getDivisors(current.value)); 
+        }
+    }
+}
