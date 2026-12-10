@@ -1,35 +1,29 @@
 /*
   Aitor Suarez
   Chp 02
-  Program 5
+  Program 8
 
  * MagpieRunner.java
  * A program to carry on conversations with a human user.
  * Create a Magpie, give it user input, and print its replies.
  */
 
-import java.util.Scanner;      // class necessary to read input from the keyboard
-public class MagpieRunner
-{   
-   public static void main(String[] args)
-   {
-      Magpie2 maggie = new Magpie2();  // creates a Magpie2 object named maggie		
-      String greeting = maggie.getGreeting();  // calls the getGreeting method 
-                                               //     on the maggie object
+import java.util.Scanner;
+public class MagpieRunner {
+   public static void main(String[] args) {
+      Magpie4 maggie = new Magpie4();  // creates a Magpie4 object named maggie
+      String greeting = maggie.getGreeting();
       System.out.println(greeting);
 
-      Scanner in = new Scanner (System.in);   // creates a Scanner object
-                                              //   to read from the keyboard
-      
-      String statement = in.nextLine();       // reads a line of text 
-                                              //   from the keyboard
-		
-      while (!statement.equals("Bye"))       // loop stopping condition
-      {                  // calls the getResponse method on the maggie object
-         String response = maggie.getResponse(statement);                    
-         System.out.println(response);         
-         statement = in.nextLine();          // reads in the users response
+      Scanner in = new Scanner(System.in);
+
+      String statement = in.nextLine();
+
+      while (!statement.equals("Bye")) {
+         String response = maggie.getResponse(statement);
+         System.out.println(response);
+         statement = in.nextLine();
       }
-      in.close();                            // closes the input file
+      in.close();
    }
 }
